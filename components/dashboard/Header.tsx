@@ -7,23 +7,23 @@ import { useEffect, useRef, useState } from 'react';
 // ── Design tokens — Midnight Aurora palette ───────────────────────────────────
 const T = {
   // Header bar
-  headerBg:        'linear-gradient(135deg, #0b0f2a 0%, #0d1f35 50%, #0a1628 100%)',
-  headerBorder:    '#1e3a5f',
-  headerShadow:    '0 1px 0 #1e3a5f, 0 4px 24px #00000060',
+  headerBg:        'linear-gradient(110deg, rgba(3,4,12,.92), rgba(6,25,33,.88), rgba(19,5,27,.88))',
+  headerBorder:    'rgba(0,245,255,.20)',
+  headerShadow:    '0 1px 0 rgba(0,245,255,.12), 0 12px 38px rgba(0,0,0,.45)',
 
   // Text
-  labelText:       '#4a7a9b',
-  nameText:        '#e0f0ff',
-  mutedText:       '#3a6080',
+  labelText:       '#5a8491',
+  nameText:        '#effcff',
+  mutedText:       '#71939f',
 
   // Divider
-  divider:         '#1a3550',
+  divider:         'rgba(0,245,255,.16)',
 
   // Avatar ring
-  avatarRing:      '#1e4060',
-  avatarFrom:      '#7c3aed',
-  avatarTo:        '#2563eb',
-  onlineDot:       '#10d98a',
+  avatarRing:      'rgba(0,245,255,.32)',
+  avatarFrom:      '#00f5ff',
+  avatarTo:        '#ff00cc',
+  onlineDot:       '#39ff88',
   onlineBorder:    '#0d1f35',
 
   // Chevron
@@ -33,9 +33,9 @@ const T = {
   btnHover:        '#ffffff08',
 
   // Dropdown
-  dropdownBg:      '#0c1a2e',
-  dropdownBorder:  '#1e3a5f',
-  dropdownShadow:  '0 20px 60px #00000080, 0 0 0 1px #1e3a5f',
+  dropdownBg:      'rgba(5,12,21,.96)',
+  dropdownBorder:  'rgba(0,245,255,.22)',
+  dropdownShadow:  '0 28px 80px rgba(0,0,0,.65), 0 0 30px rgba(0,245,255,.12), 0 0 0 1px rgba(255,0,204,.10)',
 
   // Dropdown header section
   dropHeaderBg:    '#0a1525',
@@ -330,6 +330,7 @@ export default function Header() {
 
   return (
     <motion.header
+      className="neon-header neon-rgb-flow"
       initial={{ opacity: 0, y: -12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.25, ease: 'easeOut' }}
@@ -337,7 +338,6 @@ export default function Header() {
         position: 'sticky',
         top: 0,
         zIndex: 10,
-        background: T.headerBg,
         borderBottom: `1px solid ${T.headerBorder}`,
         boxShadow: T.headerShadow,
         backdropFilter: 'blur(12px)',

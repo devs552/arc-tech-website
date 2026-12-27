@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Navbar from '@/components/public/Navbar';
 import Footer from '@/components/public/Footer';
+import PageDetailStrip from '@/components/public/PageDetailStrip';
 
 interface JobOpening {
   _id: string;
@@ -96,7 +97,7 @@ export default function CareerPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#070B18] text-white relative">
+    <div className="public-neon-shell min-h-screen bg-[#070B18] text-white relative">
       <Navbar />
 
       <section className="py-20 px-4">
@@ -109,6 +110,12 @@ export default function CareerPage() {
             <div className="w-20 h-1 mt-3 mb-4 rounded-full bg-gradient-to-r from-cyan-400 to-purple-500" />
             <p className="text-slate-400 text-lg">Join our team and build the future of tech.</p>
           </motion.div>
+
+          <PageDetailStrip details={[
+            { label: 'Life at Arc Tech', title: 'Space to do your best work', description: 'A thoughtful environment with autonomy, open communication and meaningful creative challenges.' },
+            { label: 'How we grow', title: 'Learn by building', description: 'You will work across modern tools, ambitious projects and a team that shares knowledge freely.' },
+            { label: 'What we value', title: 'Ownership and kindness', description: 'We look for curious people who care deeply about quality, teamwork and the people they build for.' },
+          ]} />
 
           {loading && (
             <div className="mt-12 flex justify-center py-10">

@@ -4,6 +4,7 @@ import { Analytics } from '@vercel/analytics/next'
 import { AuthSessionProvider } from '@/components/providers/SessionProvider'
 import './globals.css'
 import '../styles/globals.css';
+import './neon-theme.css';
 
 
 const inter = Inter({ subsets: ["latin"], variable: '--font-sans' });

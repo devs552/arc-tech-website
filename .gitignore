@@ -10,7 +10,7 @@ __v0_jsx-dev-runtime.ts
 .env*.local
 .env
 .gitignore
-# Common ignores
+# Common ignores`
 node_modules
 .next/
 .DS_Store

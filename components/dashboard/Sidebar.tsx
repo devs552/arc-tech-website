@@ -9,38 +9,38 @@ import { signOut } from 'next-auth/react';
 // ── Design tokens — Midnight Aurora palette (mirrors Header) ─────────────────
 const T = {
   // Sidebar background / border / shadow
-  sidebarBg:       'linear-gradient(180deg, #0b0f2a 0%, #0d1f35 60%, #0a1628 100%)',
-  sidebarBorder:   '#1e3a5f',
-  sidebarShadow:   '1px 0 0 #1e3a5f, 4px 0 24px #00000060',
+  sidebarBg:       'linear-gradient(180deg, rgba(3,4,12,.96), rgba(6,25,33,.94), rgba(19,5,27,.94))',
+  sidebarBorder:   'rgba(0,245,255,.18)',
+  sidebarShadow:   '1px 0 0 rgba(0,245,255,.12), 8px 0 40px rgba(0,0,0,.45)',
 
   // Logo
-  logoFrom:        '#7c3aed',
-  logoTo:          '#2563eb',
+  logoFrom:        '#00f5ff',
+  logoTo:          '#ff00cc',
 
   // Text
-  labelText:       '#4a7a9b',
-  nameText:        '#e0f0ff',
-  mutedText:       '#3a6080',
+  labelText:       '#5a8491',
+  nameText:        '#effcff',
+  mutedText:       '#71939f',
 
   // Dividers
   divider:         '#1a3550',
   dropDivider:     '#162840',
 
   // Nav item — active
-  activeText:      '#e0f0ff',
-  activeBg:        'rgba(37,99,235,0.15)',
-  activeBorder:    '#1e4a8a',
-  activeGlow:      '0 0 12px rgba(37,99,235,0.20)',
+  activeText:      '#effcff',
+  activeBg:        'linear-gradient(90deg, rgba(0,245,255,.15), rgba(255,0,204,.10))',
+  activeBorder:    'rgba(0,245,255,.32)',
+  activeGlow:      '0 0 22px rgba(0,245,255,.16), inset 0 0 18px rgba(255,0,204,.06)',
 
   // Nav item — hover
-  hoverText:       '#a8d0f0',
-  hoverBg:         'rgba(255,255,255,0.04)',
+  hoverText:       '#c9fbff',
+  hoverBg:         'rgba(0,245,255,.07)',
 
   // Nav item — rest
-  restText:        '#3a6080',
+  restText:        '#71939f',
 
   // Icon accent on active
-  iconActive:      '#60a5fa',
+  iconActive:      '#00f5ff',
 
   // Collapse toggle
   toggleBg:        'rgba(255,255,255,0.04)',
@@ -150,11 +150,11 @@ export default function Sidebar() {
 
   return (
     <motion.aside
+      className="neon-sidebar neon-rgb-flow"
       initial={{ width: 256 }}
       animate={{ width: isCollapsed ? 72 : 256 }}
       transition={{ duration: 0.2, ease: 'easeInOut' }}
       style={{
-        background: T.sidebarBg,
         borderRight: `1px solid ${T.sidebarBorder}`,
         boxShadow: T.sidebarShadow,
         display: 'flex',

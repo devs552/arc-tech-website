@@ -110,7 +110,7 @@ export default function PrivacyPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#050814] text-white relative overflow-hidden">
+    <div className="public-neon-shell min-h-screen bg-[#050814] text-white relative overflow-hidden">
 
       {/* Glow background — identical to About page */}
       <div className="fixed inset-0 pointer-events-none">

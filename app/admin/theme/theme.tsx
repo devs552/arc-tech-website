@@ -5,39 +5,39 @@ import { useState } from 'react';
 
 export const T = {
   // Page
-  pageBg:           'linear-gradient(160deg, #080d1f 0%, #0a1525 60%, #060e1a 100%)',
+  pageBg:           'linear-gradient(125deg, #03040c 0%, #06131b 42%, #13051b 72%, #05040d 100%)',
 
   // Text
-  headingText:      '#e0f0ff',
-  mutedText:        '#4a7a9b',
-  dimText:          '#3a6080',
+  headingText:      '#effcff',
+  mutedText:        '#82a8b6',
+  dimText:          '#5a7d8a',
 
   // Card / glass panel
-  cardBg:           'linear-gradient(135deg, #0c1a2e 0%, #0d2040 100%)',
-  cardBorder:       '#1e3a5f',
-  cardShadow:       '0 4px 24px #00000050, 0 0 0 1px #1e3a5f',
-  cardHoverBorder:  '#2563eb',
-  cardHoverGlow:    '0 8px 40px rgba(37,99,235,0.20), 0 0 0 1px #2563eb',
+  cardBg:           'linear-gradient(145deg, rgba(7,22,31,.92), rgba(15,7,25,.88))',
+  cardBorder:       'rgba(0,245,255,.24)',
+  cardShadow:       '0 24px 60px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.08)',
+  cardHoverBorder:  '#00f5ff',
+  cardHoverGlow:    '0 24px 70px rgba(0,245,255,.18), 0 0 26px rgba(255,0,204,.12), inset 0 1px 0 rgba(255,255,255,.12)',
 
   // Form panel (slightly lighter)
-  formBg:           'rgba(12,26,46,0.85)',
-  formBorder:       '#1e3a5f',
-  formShadow:       '0 8px 32px #00000060',
+  formBg:           'linear-gradient(145deg, rgba(7,20,29,.86), rgba(18,6,27,.82))',
+  formBorder:       'rgba(255,0,204,.18)',
+  formShadow:       '0 28px 80px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.07)',
 
   // Section divider
-  divider:          '#162840',
+  divider:          'rgba(0,245,255,.14)',
 
   // Input
-  inputBg:          '#0a1525',
-  inputBorder:      '#1e3a5f',
-  inputFocusBorder: '#2563eb',
-  inputText:        '#e0f0ff',
-  inputPlaceholder: '#3a6080',
+  inputBg:          'rgba(3,8,15,.82)',
+  inputBorder:      'rgba(0,245,255,.18)',
+  inputFocusBorder: '#00f5ff',
+  inputText:        '#effcff',
+  inputPlaceholder: '#5a7d8a',
 
   // Glow button (primary CTA)
-  glowBg:           'linear-gradient(135deg, #7c3aed, #2563eb)',
-  glowHoverBg:      'linear-gradient(135deg, #6d28d9, #1d4ed8)',
-  glowShadow:       '0 4px 20px rgba(37,99,235,0.40)',
+  glowBg:           'linear-gradient(110deg, #00f5ff, #ff00cc)',
+  glowHoverBg:      'linear-gradient(110deg, #00d9e6, #e600b8)',
+  glowShadow:       '0 8px 28px rgba(0,245,255,.28), 0 0 24px rgba(255,0,204,.18)',
 
   // Cancel button
   cancelBg:         'rgba(255,255,255,0.04)',
@@ -46,10 +46,10 @@ export const T = {
   cancelHover:      'rgba(255,255,255,0.08)',
 
   // Action buttons
-  editBg:           'rgba(37,99,235,0.10)',
-  editBorder:       'rgba(37,99,235,0.25)',
-  editText:         '#60a5fa',
-  editHover:        'rgba(37,99,235,0.20)',
+  editBg:           'rgba(0,245,255,0.10)',
+  editBorder:       'rgba(0,245,255,0.25)',
+  editText:         '#00f5ff',
+  editHover:        'rgba(0,245,255,0.20)',
 
   deleteBg:         'rgba(239,68,68,0.08)',
   deleteBorder:     'rgba(239,68,68,0.20)',
@@ -74,9 +74,9 @@ export const T = {
   imgRing:          '#1e4060',
 
   // Tech badge
-  techBg:           'rgba(37,99,235,0.10)',
-  techBorder:       'rgba(37,99,235,0.22)',
-  techText:         '#60a5fa',
+  techBg:           'rgba(0,245,255,0.10)',
+  techBorder:       'rgba(0,245,255,0.22)',
+  techText:         '#00f5ff',
 
   // Error alert
   errorAlertBg:     'rgba(239,68,68,0.08)',
@@ -84,10 +84,10 @@ export const T = {
   errorAlertText:   '#f87171',
 
   // Skeleton
-  skeletonBg:       '#0d1f35',
+  skeletonBg:       '#071722',
 
   // Expand panel bg
-  expandBg:         '#0a1525',
+  expandBg:         'rgba(3,8,15,.86)',
 } as const;
 
 // ── Reusable primitives ───────────────────────────────────────────────────────

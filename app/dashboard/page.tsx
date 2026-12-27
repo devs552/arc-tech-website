@@ -7,37 +7,37 @@ import Link from 'next/link';
 // ── Design tokens — Midnight Aurora palette ───────────────────────────────────
 const T = {
   // Text
-  headingText:     '#e0f0ff',
-  mutedText:       '#4a7a9b',
-  labelText:       '#3a6080',
+  headingText:     '#effcff',
+  mutedText:       '#82a8b6',
+  labelText:       '#5a7d8a',
 
   // Stat card
-  cardBg:          'linear-gradient(135deg, #0c1a2e 0%, #0d2040 100%)',
-  cardBorder:      '#1e3a5f',
-  cardShadow:      '0 4px 24px #00000050, 0 0 0 1px #1e3a5f',
-  cardHoverBorder: '#2563eb',
-  cardHoverGlow:   '0 4px 32px rgba(37,99,235,0.18), 0 0 0 1px #2563eb',
+  cardBg:          'linear-gradient(145deg, rgba(7,22,31,.92), rgba(15,7,25,.88))',
+  cardBorder:      'rgba(0,245,255,.24)',
+  cardShadow:      '0 24px 60px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.08)',
+  cardHoverBorder: '#00f5ff',
+  cardHoverGlow:   '0 24px 70px rgba(0,245,255,.18), 0 0 26px rgba(255,0,204,.12), inset 0 1px 0 rgba(255,255,255,.12)',
 
   // Stat value
-  valueFrom:       '#7c3aed',
-  valueTo:         '#2563eb',
+  valueFrom:       '#00f5ff',
+  valueTo:         '#ff00cc',
 
   // Stat icon bg
-  iconBg:          'rgba(37,99,235,0.10)',
-  iconBorder:      'rgba(37,99,235,0.20)',
+  iconBg:          'rgba(0,245,255,0.10)',
+  iconBorder:      'rgba(0,245,255,0.24)',
 
   // Quick action card
-  actionBg:        '#0c1a2e',
-  actionBorder:    '#1e3a5f',
-  actionHoverBg:   'rgba(37,99,235,0.08)',
-  actionHoverBorder:'#2563eb',
-  actionTitle:     '#60a5fa',
-  actionMuted:     '#3a6080',
+  actionBg:        'rgba(5,12,21,.72)',
+  actionBorder:    'rgba(0,245,255,.16)',
+  actionHoverBg:   'rgba(0,245,255,.08)',
+  actionHoverBorder:'#00f5ff',
+  actionTitle:     '#00f5ff',
+  actionMuted:     '#71939f',
 
   // Section divider / glass panel
-  panelBg:         'rgba(12,26,46,0.80)',
-  panelBorder:     '#1e3a5f',
-  panelShadow:     '0 8px 32px #00000060',
+  panelBg:         'linear-gradient(145deg, rgba(7,20,29,.82), rgba(18,6,27,.76))',
+  panelBorder:     'rgba(255,0,204,.18)',
+  panelShadow:     '0 28px 80px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.07)',
 } as const;
 
 // ── Stat card data ────────────────────────────────────────────────────────────
@@ -62,7 +62,11 @@ function StatCard({
 
   return (
     <motion.div
+      className="neon-card"
       variants={{ hidden: { opacity: 0, y: 16 }, visible: { opacity: 1, y: 0 } }}
+      whileHover={{ y: -8, rotateX: 4, rotateY: -4, scale: 1.02 }}
+      transition={{ type: 'spring', stiffness: 280, damping: 22 }}
+      style={{ transformPerspective: 900 }}
     >
       <Link
         href={href}
@@ -73,7 +77,7 @@ function StatCard({
           flexDirection: 'column',
           gap: 16,
           padding: '20px 22px',
-          borderRadius: 14,
+          borderRadius: 20,
           background: T.cardBg,
           border: `1px solid ${hovered ? T.cardHoverBorder : T.cardBorder}`,
           boxShadow: hovered ? T.cardHoverGlow : T.cardShadow,
@@ -110,7 +114,7 @@ function StatCard({
               fill="none"
               viewBox="0 0 24 24"
               strokeWidth={1.5}
-              stroke="#60a5fa"
+              stroke="#00f5ff"
               style={{ width: 17, height: 17 }}
               aria-hidden
             >
@@ -191,17 +195,17 @@ export default function DashboardPage() {
         style={{ marginBottom: 32 }}
       >
         <h1 style={{
-          fontSize: 30,
+          fontSize: 'clamp(28px, 4vw, 42px)',
           fontWeight: 700,
-          letterSpacing: '-.02em',
+          letterSpacing: '-.04em',
           color: T.headingText,
-          margin: '0 0 6px',
-          lineHeight: 1.2,
+          margin: '0 0 8px',
+          lineHeight: 1.05,
         }}>
           Dashboard
         </h1>
         <p style={{ fontSize: 13, color: T.mutedText, margin: 0 }}>
-          Welcome to Arc Tech Admin Panel
+          Control your digital universe from one neon command center.
         </p>
       </motion.div>
 
@@ -233,12 +237,12 @@ export default function DashboardPage() {
         transition={{ delay: 0.35, duration: 0.25 }}
         style={{
           padding: '28px 28px',
-          borderRadius: 16,
+          borderRadius: 24,
           background: T.panelBg,
           border: `1px solid ${T.panelBorder}`,
           boxShadow: T.panelShadow,
-          backdropFilter: 'blur(12px)',
-          WebkitBackdropFilter: 'blur(12px)',
+          backdropFilter: 'blur(20px)',
+          WebkitBackdropFilter: 'blur(20px)',
         }}
       >
         <h2 style={{
@@ -269,6 +273,11 @@ function QuickActionCard({ href, title, desc }: { href: string; title: string; d
   const [hovered, setHovered] = useState(false);
 
   return (
+    <motion.div
+      whileHover={{ y: -4, rotateX: 2, rotateY: 2 }}
+      transition={{ type: 'spring', stiffness: 320, damping: 24 }}
+      style={{ transformPerspective: 800 }}
+    >
     <Link
       href={href}
       onMouseEnter={() => setHovered(true)}
@@ -276,7 +285,7 @@ function QuickActionCard({ href, title, desc }: { href: string; title: string; d
       style={{
         display: 'block',
         padding: '14px 16px',
-        borderRadius: 10,
+        borderRadius: 14,
         background: hovered ? T.actionHoverBg : T.actionBg,
         border: `1px solid ${hovered ? T.actionHoverBorder : T.actionBorder}`,
         textDecoration: 'none',
@@ -295,5 +304,6 @@ function QuickActionCard({ href, title, desc }: { href: string; title: string; d
         {desc}
       </p>
     </Link>
+    </motion.div>
   );
 }

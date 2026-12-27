@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import Navbar from '@/components/public/Navbar';
 import Footer from '@/components/public/Footer';
+import PageDetailStrip from '@/components/public/PageDetailStrip';
 
 interface Blog {
   _id: string;
@@ -49,7 +50,7 @@ export default function BlogsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#070B18] text-white">
+    <div className="public-neon-shell min-h-screen bg-[#070B18] text-white">
       <Navbar />
 
       <section className="py-20 px-4">
@@ -67,6 +68,12 @@ export default function BlogsPage() {
               Insights, updates, and engineering thoughts from Arc Tech
             </p>
           </motion.div>
+
+          <PageDetailStrip details={[
+            { label: 'Fresh thinking', title: 'Ideas worth sharing', description: 'Practical perspectives on product design, development, growth and modern digital teams.' },
+            { label: 'Real experience', title: 'Lessons from the work', description: 'Notes from active projects, technical decisions and the challenges that shaped our process.' },
+            { label: 'Useful by design', title: 'Clear and actionable', description: 'Every story aims to give you a useful framework, insight or next step you can apply.' },
+          ]} />
 
           {/* Error */}
           {error && (

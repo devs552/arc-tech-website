@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import Navbar from '@/components/public/Navbar';
 import Footer from '@/components/public/Footer';
+import PageDetailStrip from '@/components/public/PageDetailStrip';
 
 interface GalleryItem {
   _id: string;
@@ -62,7 +63,7 @@ export default function GalleryPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#050814] text-white relative overflow-hidden">
+    <div className="public-neon-shell min-h-screen bg-[#050814] text-white relative overflow-hidden">
 
       {/* Glow background */}
       <div className="fixed inset-0 pointer-events-none">
@@ -97,6 +98,12 @@ export default function GalleryPage() {
               Moments, workspace and achievements from our journey
             </p>
           </motion.div>
+
+          <PageDetailStrip details={[
+            { label: 'Our culture', title: 'Creative energy', description: 'A lively studio where ideas are shared openly and every teammate has room to contribute.' },
+            { label: 'Our process', title: 'Better together', description: 'Design reviews, experiments and focused collaboration turn ambitious concepts into strong work.' },
+            { label: 'Our moments', title: 'Celebrating the journey', description: 'From launches and workshops to everyday wins, these moments show the people behind Arc Tech.' },
+          ]} />
 
           {/* Filters */}
           <motion.div

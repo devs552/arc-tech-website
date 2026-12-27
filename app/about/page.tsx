@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Navbar from '@/components/public/Navbar';
 import Footer from '@/components/public/Footer';
+import PageDetailStrip from '@/components/public/PageDetailStrip';
 
 /* ─────────────────────────────────────────────
    Types — matched to actual API shape
@@ -352,7 +353,7 @@ export default function AboutPage() {
     settings?.tagline?.trim() || STATIC.tagline;
 
   return (
-    <div className="min-h-screen bg-[#050814] text-white relative overflow-hidden">
+    <div className="public-neon-shell min-h-screen bg-[#050814] text-white relative overflow-hidden">
       {/* Glow background */}
       <div className="fixed inset-0 pointer-events-none">
         <div className="absolute -top-40 right-0 w-[500px] h-[500px] bg-cyan-500/10 blur-[140px]" />
@@ -376,6 +377,12 @@ export default function AboutPage() {
             <div className="w-16 h-1 bg-gradient-to-r from-cyan-400 to-purple-500 rounded mb-4" />
             <p className="text-white/60 max-w-xl">{displayTagline}</p>
           </motion.div>
+
+          <PageDetailStrip details={[
+            { label: 'Our mindset', title: 'Curious by nature', description: 'We ask better questions, explore possibilities and turn complexity into clear direction.' },
+            { label: 'Our craft', title: 'Design meets engineering', description: 'Strategy, visual design and production code work together from the very first sketch.' },
+            { label: 'Our promise', title: 'Built for lasting value', description: 'Every decision considers performance, accessibility, maintainability and future growth.' },
+          ]} />
 
           {/* Skeleton */}
           {loading ? (

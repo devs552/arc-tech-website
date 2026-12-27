@@ -1,0 +1,277 @@
+@keyframes neon-rgb-flow {
+  0%, 100% {
+    background-position: 0% 50%;
+    filter: hue-rotate(0deg);
+  }
+  50% {
+    background-position: 100% 50%;
+    filter: hue-rotate(24deg);
+  }
+}
+
+@keyframes neon-pulse {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.08);
+  }
+}
+
+.neon-rgb-flow {
+  background-size: 220% 220%;
+  animation: neon-rgb-flow 8s ease-in-out infinite;
+}
+
+.neon-dashboard {
+  background: linear-gradient(125deg, #03040c 0%, #06131b 42%, #13051b 72%, #05040d 100%);
+}
+
+.neon-header {
+  background: linear-gradient(110deg, rgba(3,4,12,.92), rgba(6,25,33,.88), rgba(19,5,27,.88));
+}
+
+.neon-sidebar {
+  background: linear-gradient(180deg, rgba(3,4,12,.96), rgba(6,25,33,.94), rgba(19,5,27,.94));
+}
+
+.public-neon-shell {
+  background:
+    radial-gradient(circle at 14% 18%, rgba(0,245,255,.16), transparent 27%),
+    radial-gradient(circle at 88% 72%, rgba(255,0,204,.14), transparent 31%),
+    linear-gradient(125deg, #03040c 0%, #06131b 42%, #13051b 72%, #05040d 100%) !important;
+  background-size: 220% 220%, 220% 220%, 220% 220% !important;
+  animation: neon-rgb-flow 10s ease-in-out infinite;
+}
+
+.public-neon-shell::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(circle at 20% 15%, rgba(0,245,255,.07), transparent 24%),
+    radial-gradient(circle at 82% 68%, rgba(255,0,204,.07), transparent 26%);
+}
+
+.public-neon-shell > * {
+  position: relative;
+  z-index: 1;
+}
+
+.public-neon-shell [class*="bg-white/5"] {
+  background: linear-gradient(145deg, rgba(5,18,26,.82), rgba(24,5,30,.78)) !important;
+  border-color: rgba(0,245,255,.22) !important;
+  box-shadow: 0 20px 60px rgba(0,0,0,.34), inset 0 1px 0 rgba(255,255,255,.07) !important;
+  backdrop-filter: blur(18px);
+  transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease;
+  transform-style: preserve-3d;
+}
+
+.public-neon-shell [class*="bg-white/5"]:hover {
+  transform: perspective(900px) translateY(-7px) rotateX(2deg) rotateY(-2deg);
+  border-color: rgba(0,245,255,.52) !important;
+  box-shadow:
+    0 28px 70px rgba(0,0,0,.46),
+    0 0 30px rgba(0,245,255,.14),
+    0 0 22px rgba(255,0,204,.10) !important;
+}
+
+.public-neon-shell [class*="bg-gradient-to-b"] {
+  background-image: linear-gradient(145deg, rgba(5,18,26,.88), rgba(24,5,30,.78)) !important;
+}
+
+.public-neon-shell [class*="bg-black/30"] {
+  background: rgba(2,8,15,.72) !important;
+  border-color: rgba(0,245,255,.16) !important;
+  transition: border-color .25s ease, box-shadow .25s ease, background .25s ease;
+}
+
+.public-neon-shell input,
+.public-neon-shell textarea {
+  background: rgba(2,8,15,.72) !important;
+  border-color: rgba(0,245,255,.16) !important;
+  transition: border-color .25s ease, box-shadow .25s ease, background .25s ease;
+}
+
+.public-neon-shell input:focus,
+.public-neon-shell textarea:focus {
+  border-color: rgba(0,245,255,.65) !important;
+  box-shadow: 0 0 0 3px rgba(0,245,255,.08), 0 0 24px rgba(0,245,255,.08);
+  background: rgba(3,13,21,.9) !important;
+}
+
+.public-neon-shell input::placeholder,
+.public-neon-shell textarea::placeholder {
+  color: rgba(178,211,220,.38);
+}
+
+.public-neon-shell [class*="bg-white/10"] {
+  background: rgba(0,245,255,.09) !important;
+  border-color: rgba(0,245,255,.24) !important;
+}
+
+.public-neon-shell [class*="from-cyan-400"] {
+  --tw-gradient-from: #00f5ff !important;
+  --tw-gradient-to: #ff00cc !important;
+  --tw-gradient-via: #8b5cf6 !important;
+}
+
+.public-neon-shell [class*="from-cyan-500"] {
+  --tw-gradient-from: #00f5ff !important;
+  --tw-gradient-to: #ff00cc !important;
+}
+
+.public-neon-shell [class*="to-blue-600"] {
+  --tw-gradient-to: #ff00cc !important;
+}
+
+.public-neon-shell [class*="to-purple-500"] {
+  --tw-gradient-to: #ff00cc !important;
+}
+
+.public-neon-shell [class*="text-cyan-300"],
+.public-neon-shell [class*="text-cyan-400"] {
+  color: #00f5ff !important;
+}
+
+.public-neon-shell [class*="text-purple-300"],
+.public-neon-shell [class*="text-purple-400"] {
+  color: #ff54dd !important;
+}
+
+.public-neon-shell [class*="text-slate-400"] {
+  color: rgba(154,190,199,.72) !important;
+}
+
+.public-neon-shell [class*="border-cyan-400"] {
+  border-color: rgba(0,245,255,.42) !important;
+}
+
+.public-neon-shell [class*="border-purple-400"] {
+  border-color: rgba(255,0,204,.42) !important;
+}
+
+.public-neon-shell [class*="bg-cyan-500"],
+.public-neon-shell [class*="bg-purple-600"] {
+  filter: saturate(1.35);
+}
+
+.public-neon-shell nav,
+.public-neon-shell footer {
+  background:
+    linear-gradient(110deg, rgba(3,4,12,.94), rgba(6,25,33,.91), rgba(19,5,27,.91)) !important;
+  border-color: rgba(0,245,255,.20) !important;
+  backdrop-filter: blur(22px);
+}
+
+.public-neon-shell .neon-nav {
+  background:
+    linear-gradient(110deg, rgba(2,5,11,.96), rgba(4,23,31,.91), rgba(18,4,25,.93)) !important;
+  box-shadow:
+    0 12px 50px rgba(0,0,0,.40),
+    0 1px 0 rgba(0,245,255,.10),
+    0 0 30px rgba(255,0,204,.06);
+}
+
+.public-neon-shell .neon-nav::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #00f5ff 22%, #8b5cf6 50%, #ff00cc 78%, transparent);
+  opacity: .72;
+}
+
+.public-neon-shell .neon-nav::after {
+  content: '';
+  position: absolute;
+  width: 320px;
+  height: 130px;
+  left: 50%;
+  top: -100px;
+  transform: translateX(-50%);
+  background: rgba(0,245,255,.11);
+  filter: blur(55px);
+  pointer-events: none;
+}
+
+.public-neon-shell .neon-nav-inner {
+  z-index: 2;
+}
+
+.public-neon-shell h1 {
+  text-shadow: 0 0 34px rgba(0,245,255,.10);
+}
+
+.public-neon-shell section {
+  position: relative;
+}
+
+.public-neon-shell section::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: min(72%, 900px);
+  height: 1px;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, transparent, rgba(139,92,246,.18), rgba(0,245,255,.16), transparent);
+  pointer-events: none;
+}
+
+.public-neon-shell [class*="bg-gradient-to-r"] {
+  background-size: 180% 180%;
+  animation: neon-rgb-flow 9s ease-in-out infinite;
+}
+
+.public-neon-shell article,
+.public-neon-shell [class*="rounded-2xl"][class*="border"] {
+  transition:
+    transform .28s ease,
+    border-color .28s ease,
+    box-shadow .28s ease,
+    background .28s ease;
+}
+
+.public-neon-shell article:hover,
+.public-neon-shell [class*="rounded-2xl"][class*="border"]:hover {
+  border-color: rgba(0,245,255,.38) !important;
+}
+
+.public-neon-shell .card-glass {
+  background: linear-gradient(145deg, rgba(5,18,26,.94), rgba(24,5,30,.90)) !important;
+  border-color: rgba(0,245,255,.24) !important;
+  box-shadow:
+    0 24px 70px rgba(0,0,0,.42),
+    0 0 28px rgba(0,245,255,.10),
+    inset 0 1px 0 rgba(255,255,255,.08) !important;
+}
+
+.neon-header,
+.neon-sidebar {
+  background-image: linear-gradient(110deg, rgba(3,4,12,.96), rgba(6,25,33,.92), rgba(19,5,27,.92)) !important;
+  background-size: 220% 220% !important;
+}
+
+.neon-grid {
+  background-image:
+    linear-gradient(rgba(0, 245, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 0, 204, 0.035) 1px, transparent 1px);
+  background-size: 34px 34px;
+  mask-image: linear-gradient(to bottom, black, transparent 92%);
+}
+
+.neon-orb {
+  animation: neon-pulse 7s ease-in-out infinite;
+  filter: blur(70px);
+  pointer-events: none;
+}
+
+.neon-card {
+  transform-style: preserve-3d;
+  perspective: 900px;
+}
