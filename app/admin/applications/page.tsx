@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import { formatDate } from '@/lib/utils/helpers';
 import Sidebar from '@/components/dashboard/Sidebar';
 import Header from '@/components/dashboard/Header';
+import { T, PageShell, PageHeader, Card, Badge, ActionBtn } from '../theme/theme';
 
 interface JobApplication {
   _id: string;
@@ -63,90 +64,78 @@ export default function ApplicationsAdminPage() {
     }
   };
 
-  const statusColors: Record<string, string> = {
-    new: 'bg-warning/10 text-warning',
-    reviewed: 'bg-primary/10 text-primary',
-    shortlisted: 'bg-success/10 text-success',
-    rejected: 'bg-error/10 text-error',
-  };
+  const statusVariant = (status: string) =>
+    status === 'shortlisted' ? 'success' : status === 'rejected' ? 'delete' : status === 'reviewed' ? 'edit' : 'warning';
 
   return (
     <div className="flex min-h-screen">
       <Sidebar />
       <div className="flex-1 flex flex-col">
         <Header />
-        <div className="px-8 py-6 max-w-6xl mx-auto w-full">
-      <motion.div initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} className="mb-8">
-        <h1 className="text-4xl font-bold text-foreground mb-2">Job Applications</h1>
-        <p className="text-muted">Review and manage job applications</p>
-      </motion.div>
+        <PageShell>
+      <PageHeader title="Job Applications" subtitle="Review applicants, track progress and manage hiring decisions" />
 
       <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-4">
         {applications.map((app) => (
           <motion.div
             key={app._id}
-            whileHover={{ scale: 1.01 }}
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            whileHover={{ y: -3 }}
+          >
+          <Card
             onClick={() => setSelectedId(selectedId === app._id ? null : app._id)}
-            className="card-glass p-6 cursor-pointer"
+            hoverable
+            style={{ padding: 24, cursor: 'pointer' }}
           >
             <div className="flex items-start justify-between mb-2">
               <div>
-                <h3 className="font-bold text-lg text-foreground">{app.name}</h3>
-                <p className="text-muted text-sm">{app.position}</p>
+                <h3 style={{ fontWeight: 700, fontSize: 18, color: T.headingText }}>{app.name}</h3>
+                <p style={{ color: T.mutedText, fontSize: 13 }}>{app.position}</p>
               </div>
-              <span className={`px-3 py-1 text-xs rounded font-semibold ${statusColors[app.status]}`}>
-                {app.status.charAt(0).toUpperCase() + app.status.slice(1)}
-              </span>
+              <Badge label={app.status} variant={statusVariant(app.status)} />
             </div>
 
-            <p className="text-muted text-sm mb-2">
+            <p style={{ color: T.mutedText, fontSize: 13, marginBottom: 8 }}>
               {app.email} • {app.phone} • {formatDate(app.createdAt)}
             </p>
 
             {selectedId === app._id && (
-              <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mt-4 pt-4 border-t border-card-border space-y-3">
+              <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} className="mt-4 pt-4 space-y-3" style={{ borderTop: `1px solid ${T.divider}` }}>
                 <div>
-                  <h4 className="font-semibold text-foreground mb-2">Cover Letter</h4>
-                  <div className="bg-background p-3 rounded-lg">
-                    <p className="text-foreground text-sm whitespace-pre-wrap">{app.coverLetter}</p>
+                  <h4 style={{ fontWeight: 600, color: T.headingText, marginBottom: 8 }}>Cover Letter</h4>
+                  <div style={{ background: T.expandBg, border: `1px solid ${T.divider}`, padding: 14, borderRadius: 12 }}>
+                    <p style={{ color: T.mutedText, fontSize: 13, whiteSpace: 'pre-wrap' }}>{app.coverLetter}</p>
                   </div>
                 </div>
                 <div>
-                  <h4 className="font-semibold text-foreground mb-2">Resume</h4>
-                  <a href={app.resume} target="_blank" rel="noopener noreferrer" className="text-primary hover:text-accent underline text-sm">
+                  <h4 style={{ fontWeight: 600, color: T.headingText, marginBottom: 8 }}>Resume</h4>
+                  <a href={app.resume} target="_blank" rel="noopener noreferrer" style={{ color: T.editText, fontSize: 13 }}>
                     View Resume
                   </a>
                 </div>
                 <div className="flex gap-2 flex-wrap">
                   {['reviewed', 'shortlisted', 'rejected'].map((status) => (
-                    <button
+                    <ActionBtn
                       key={status}
-                      onClick={() => updateStatus(app._id, status)}
+                      variant={status === 'shortlisted' ? 'success' : status === 'rejected' ? 'delete' : 'edit'}
+                      onClick={(e) => { e.stopPropagation(); updateStatus(app._id, status); }}
                       disabled={isLoading}
-                      className={`px-4 py-2 text-sm rounded transition-colors disabled:opacity-50 ${
-                        status === 'shortlisted'
-                          ? 'bg-success/10 text-success hover:bg-success/20'
-                          : status === 'rejected'
-                            ? 'bg-error/10 text-error hover:bg-error/20'
-                            : 'bg-primary/10 text-primary hover:bg-primary/20'
-                      }`}
                     >
                       Mark {status.charAt(0).toUpperCase() + status.slice(1)}
-                    </button>
+                    </ActionBtn>
                   ))}
-                  <button
-                    onClick={() => handleDelete(app._id)}
-                    className="px-4 py-2 text-sm bg-error/10 text-error rounded hover:bg-error/20 transition-colors"
-                  >
+                  <ActionBtn variant="delete" onClick={(e) => { e.stopPropagation(); handleDelete(app._id); }}>
                     Delete
-                  </button>
+                  </ActionBtn>
                 </div>
               </motion.div>
             )}
+          </Card>
           </motion.div>
         ))}
       </motion.div>
-        </div>
+        </PageShell>
         </div>
       </div>
     

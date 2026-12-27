@@ -40,17 +40,17 @@ export default function FormField({
 
   const border = error
     ? 'border-red-500 focus:border-red-400'
-    : 'border-white/10 focus:border-cyan-400';
+    : 'border-violet-400/20 focus:border-violet-300';
 
   const baseInput =
-    'w-full px-4 py-3 rounded-lg bg-black/30 text-white placeholder-slate-500 outline-none transition focus:ring-2 focus:ring-cyan-500/20 disabled:opacity-50 disabled:cursor-not-allowed';
+    'w-full px-4 py-3 rounded-xl bg-[#030913]/75 text-white placeholder-slate-500 outline-none transition-all duration-200 focus:ring-2 focus:ring-violet-400/15 focus:bg-[#07101b] focus:shadow-[0_0_24px_rgba(139,92,246,.10)] disabled:opacity-50 disabled:cursor-not-allowed';
 
   return (
     <div className="space-y-2 w-full">
 
       {/* Label */}
       {!isCheckbox && (
-        <label className="block text-sm font-medium text-slate-300">
+        <label className="block text-xs font-semibold uppercase tracking-[.12em] text-violet-200/70">
           {label} {required && <span className="text-red-400">*</span>}
         </label>
       )}
@@ -90,7 +90,7 @@ export default function FormField({
               onChange(e.target.checked ? 'true' : 'false')
             }
             disabled={disabled}
-            className="w-5 h-5 accent-cyan-500"
+            className="w-5 h-5 accent-violet-500"
           />
           <span className="text-sm">{label}</span>
         </label>

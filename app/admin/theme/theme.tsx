@@ -2,6 +2,7 @@
 // Import this in every admin page: import { T, PageShell, PageHeader, Card, GlowButton, ActionBtn, Badge } from './_theme';
 
 import { useState } from 'react';
+import { motion } from 'framer-motion';
 
 export const T = {
   // Page
@@ -13,15 +14,15 @@ export const T = {
   dimText:          '#5a7d8a',
 
   // Card / glass panel
-  cardBg:           'linear-gradient(145deg, rgba(7,22,31,.92), rgba(15,7,25,.88))',
-  cardBorder:       'rgba(0,245,255,.24)',
+  cardBg:           'linear-gradient(145deg, rgba(7,22,31,.94), rgba(18,7,28,.90))',
+  cardBorder:       'rgba(139,92,246,.24)',
   cardShadow:       '0 24px 60px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.08)',
-  cardHoverBorder:  '#00f5ff',
+  cardHoverBorder:  '#a78bfa',
   cardHoverGlow:    '0 24px 70px rgba(0,245,255,.18), 0 0 26px rgba(255,0,204,.12), inset 0 1px 0 rgba(255,255,255,.12)',
 
   // Form panel (slightly lighter)
-  formBg:           'linear-gradient(145deg, rgba(7,20,29,.86), rgba(18,6,27,.82))',
-  formBorder:       'rgba(255,0,204,.18)',
+  formBg:           'linear-gradient(145deg, rgba(7,20,29,.90), rgba(18,6,27,.86))',
+  formBorder:       'rgba(139,92,246,.22)',
   formShadow:       '0 28px 80px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.07)',
 
   // Section divider
@@ -29,27 +30,27 @@ export const T = {
 
   // Input
   inputBg:          'rgba(3,8,15,.82)',
-  inputBorder:      'rgba(0,245,255,.18)',
-  inputFocusBorder: '#00f5ff',
+  inputBorder:      'rgba(139,92,246,.22)',
+  inputFocusBorder: '#a78bfa',
   inputText:        '#effcff',
   inputPlaceholder: '#5a7d8a',
 
   // Glow button (primary CTA)
-  glowBg:           'linear-gradient(110deg, #00f5ff, #ff00cc)',
-  glowHoverBg:      'linear-gradient(110deg, #00d9e6, #e600b8)',
+  glowBg:           'linear-gradient(110deg, #22d3ee, #8b5cf6 52%, #f0abfc)',
+  glowHoverBg:      'linear-gradient(110deg, #06b6d4, #7c3aed 52%, #e879f9)',
   glowShadow:       '0 8px 28px rgba(0,245,255,.28), 0 0 24px rgba(255,0,204,.18)',
 
   // Cancel button
   cancelBg:         'rgba(255,255,255,0.04)',
-  cancelBorder:     '#1e3a5f',
-  cancelText:       '#4a7a9b',
-  cancelHover:      'rgba(255,255,255,0.08)',
+  cancelBorder:     'rgba(139,92,246,.24)',
+  cancelText:       '#a9b8ca',
+  cancelHover:      'rgba(139,92,246,.12)',
 
   // Action buttons
-  editBg:           'rgba(0,245,255,0.10)',
-  editBorder:       'rgba(0,245,255,0.25)',
-  editText:         '#00f5ff',
-  editHover:        'rgba(0,245,255,0.20)',
+  editBg:           'rgba(139,92,246,0.12)',
+  editBorder:       'rgba(139,92,246,0.28)',
+  editText:         '#c4b5fd',
+  editHover:        'rgba(139,92,246,0.22)',
 
   deleteBg:         'rgba(239,68,68,0.08)',
   deleteBorder:     'rgba(239,68,68,0.20)',
@@ -66,17 +67,17 @@ export const T = {
   warningText:      '#fbbf24',
 
   // Table
-  tableHeaderText:  '#4a7a9b',
-  tableRowHover:    'rgba(255,255,255,0.03)',
-  tableRowBorder:   '#162840',
+  tableHeaderText:  '#9b8fc1',
+  tableRowHover:    'rgba(139,92,246,0.07)',
+  tableRowBorder:   'rgba(139,92,246,.12)',
 
   // Image ring
   imgRing:          '#1e4060',
 
   // Tech badge
-  techBg:           'rgba(0,245,255,0.10)',
-  techBorder:       'rgba(0,245,255,0.22)',
-  techText:         '#00f5ff',
+  techBg:           'rgba(139,92,246,0.12)',
+  techBorder:       'rgba(139,92,246,0.24)',
+  techText:         '#c4b5fd',
 
   // Error alert
   errorAlertBg:     'rgba(239,68,68,0.08)',
@@ -95,7 +96,16 @@ export const T = {
 /** Full-page wrapper — no Sidebar/Header (those are in the layout) */
 export function PageShell({ children }: { children: React.ReactNode }) {
   return (
-    <div style={{ padding: '32px', maxWidth: 1152, margin: '0 auto', width: '100%' }}>
+    <div
+      className="admin-page-shell"
+      style={{
+        padding: 'clamp(20px, 3vw, 40px)',
+        maxWidth: 1180,
+        margin: '0 auto',
+        width: '100%',
+        position: 'relative',
+      }}
+    >
       {children}
     </div>
   );
@@ -104,15 +114,28 @@ export function PageShell({ children }: { children: React.ReactNode }) {
 /** Page title + subtitle */
 export function PageHeader({ title, subtitle }: { title: string; subtitle: string }) {
   return (
-    <div style={{ marginBottom: 32 }}>
+    <motion.div
+      initial={{ opacity: 0, y: -12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: .45 }}
+      style={{ marginBottom: 32, position: 'relative' }}
+    >
+      <div style={{
+        width: 38,
+        height: 3,
+        borderRadius: 99,
+        marginBottom: 14,
+        background: 'linear-gradient(90deg, #22d3ee, #8b5cf6, #f0abfc)',
+        boxShadow: '0 0 18px rgba(139,92,246,.36)',
+      }} />
       <h1 style={{
-        fontSize: 28, fontWeight: 700, letterSpacing: '-.02em',
-        color: T.headingText, margin: '0 0 6px',
+        fontSize: 'clamp(28px, 4vw, 40px)', fontWeight: 800, letterSpacing: '-.045em',
+        color: T.headingText, margin: '0 0 8px',
       }}>
         {title}
       </h1>
       <p style={{ fontSize: 13, color: T.mutedText, margin: 0 }}>{subtitle}</p>
-    </div>
+    </motion.div>
   );
 }
 
@@ -130,40 +153,46 @@ export function Card({
 }) {
   const [hov, setHov] = useState(false);
   return (
-    <div
+    <motion.div
       onClick={onClick}
       onMouseEnter={() => hoverable && setHov(true)}
       onMouseLeave={() => hoverable && setHov(false)}
+      whileHover={hoverable ? { y: -5, rotateX: 1.5, rotateY: -1.5 } : undefined}
+      transition={{ type: 'spring', stiffness: 280, damping: 24 }}
       style={{
         background: T.cardBg,
         border: `1px solid ${hov ? T.cardHoverBorder : T.cardBorder}`,
         boxShadow: hov ? T.cardHoverGlow : T.cardShadow,
-        borderRadius: 14,
-        backdropFilter: 'blur(12px)',
-        WebkitBackdropFilter: 'blur(12px)',
+        borderRadius: 18,
+        backdropFilter: 'blur(18px)',
+        WebkitBackdropFilter: 'blur(18px)',
         transition: 'border 0.2s, box-shadow 0.2s',
+        transformPerspective: 900,
         cursor: onClick ? 'pointer' : undefined,
         ...style,
       }}
     >
       {children}
-    </div>
+    </motion.div>
   );
 }
 
 /** Glass form panel */
 export function FormPanel({ children, onSubmit }: { children: React.ReactNode; onSubmit: (e: React.FormEvent) => void }) {
   return (
-    <form
+    <motion.form
       onSubmit={onSubmit}
+      initial={{ opacity: 0, y: -10 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: .35 }}
       style={{
         background: T.formBg,
         border: `1px solid ${T.formBorder}`,
         boxShadow: T.formShadow,
-        borderRadius: 16,
-        backdropFilter: 'blur(12px)',
-        WebkitBackdropFilter: 'blur(12px)',
-        padding: '28px',
+        borderRadius: 20,
+        backdropFilter: 'blur(20px)',
+        WebkitBackdropFilter: 'blur(20px)',
+        padding: 'clamp(20px, 3vw, 30px)',
         marginBottom: 28,
         display: 'flex',
         flexDirection: 'column',
@@ -171,7 +200,7 @@ export function FormPanel({ children, onSubmit }: { children: React.ReactNode; o
       }}
     >
       {children}
-    </form>
+    </motion.form>
   );
 }
 
@@ -191,17 +220,19 @@ export function GlowButton({
 }) {
   const [hov, setHov] = useState(false);
   return (
-    <button
+    <motion.button
       type={type}
       onClick={onClick}
       disabled={disabled}
+      whileHover={!disabled ? { y: -2, scale: 1.015 } : undefined}
+      whileTap={!disabled ? { scale: .98 } : undefined}
       onMouseEnter={() => setHov(true)}
       onMouseLeave={() => setHov(false)}
       style={{
         background: hov && !disabled ? T.glowHoverBg : T.glowBg,
         boxShadow: disabled ? 'none' : T.glowShadow,
         border: 'none',
-        borderRadius: 9,
+        borderRadius: 11,
         color: '#fff',
         fontSize: 13,
         fontWeight: 600,
@@ -213,7 +244,7 @@ export function GlowButton({
       }}
     >
       {children}
-    </button>
+    </motion.button>
   );
 }
 
@@ -221,11 +252,13 @@ export function GlowButton({
 export function CancelButton({ children, onClick }: { children: React.ReactNode; onClick: () => void }) {
   const [hov, setHov] = useState(false);
   return (
-    <button
+    <motion.button
       type="button"
       onClick={onClick}
       onMouseEnter={() => setHov(true)}
       onMouseLeave={() => setHov(false)}
+      whileHover={{ y: -1 }}
+      whileTap={{ scale: .98 }}
       style={{
         background: hov ? T.cancelHover : T.cancelBg,
         border: `1px solid ${T.cancelBorder}`,
@@ -239,7 +272,7 @@ export function CancelButton({ children, onClick }: { children: React.ReactNode;
       }}
     >
       {children}
-    </button>
+    </motion.button>
   );
 }
 
@@ -269,12 +302,14 @@ export function ActionBtn({
   const [hov, setHov] = useState(false);
   const s = ACTION_STYLES[variant];
   return (
-    <button
+    <motion.button
       type="button"
       onClick={onClick}
       disabled={disabled}
       onMouseEnter={() => setHov(true)}
       onMouseLeave={() => setHov(false)}
+      whileHover={!disabled ? { y: -1 } : undefined}
+      whileTap={!disabled ? { scale: .98 } : undefined}
       style={{
         background: hov && !disabled ? s.hover : s.bg,
         border: `1px solid ${s.border}`,
@@ -291,7 +326,7 @@ export function ActionBtn({
       }}
     >
       {children}
-    </button>
+    </motion.button>
   );
 }
 

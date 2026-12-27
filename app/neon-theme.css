@@ -275,3 +275,32 @@
   transform-style: preserve-3d;
   perspective: 900px;
 }
+
+.admin-page-shell::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 82% 12%, rgba(139,92,246,.10), transparent 26%),
+    radial-gradient(circle at 14% 82%, rgba(34,211,238,.07), transparent 24%);
+}
+
+.admin-page-shell table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.admin-page-shell table tr {
+  transition: background .2s ease, transform .2s ease;
+}
+
+.admin-page-shell table tbody tr:hover {
+  background: rgba(139,92,246,.055);
+}
+
+.admin-page-shell select option {
+  background: #07101b;
+  color: #effcff;
+}
